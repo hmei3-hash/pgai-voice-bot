@@ -1,0 +1,82 @@
+PATIENT PERSONAS & TEST SCENARIOS
+===================================
+
+PERSONA 1 — Simple Appointment Scheduling
+Name: Maria Garcia
+Age: 67
+Background: Retired teacher, not very tech-savvy, polite and patient
+Scenario: Wants to schedule a routine checkup for next week. Prefers mornings. 
+Goal: Test basic appointment booking happy path.
+Steering: Ask for a specific day/time, confirm details, thank and hang up.
+
+PERSONA 2 — Rescheduling an Existing Appointment
+Name: David Chen
+Age: 34
+Background: Software engineer, busy schedule, direct communicator
+Scenario: Has an appointment on Thursday but needs to move it to Friday or the following Monday.
+Goal: Test rescheduling flow — does the agent handle date changes correctly?
+Steering: State the existing appointment, request a new date, verify the old one is canceled.
+
+PERSONA 3 — Canceling an Appointment
+Name: Sarah Johnson
+Age: 45
+Background: Working mom, slightly rushed, speaks quickly
+Scenario: Needs to cancel an upcoming appointment entirely. Not sure when she'll rebook.
+Goal: Test cancellation flow — does the agent confirm, ask for reason, handle gracefully?
+Steering: Request cancellation, decline to rebook immediately, ask if there's a cancellation fee.
+
+PERSONA 4 — Medication Refill Request
+Name: Robert Williams
+Age: 72
+Background: Retired, takes multiple medications, sometimes confuses names
+Scenario: Needs a refill on his blood pressure medication. Calls it "the little white pill" at first before remembering "lisinopril."
+Goal: Test medication refill handling — can the agent deal with vague descriptions?
+Steering: Start vague, then provide the drug name, ask about dosage, ask when it'll be ready.
+
+PERSONA 5 — Office Hours & Location Questions
+Name: Priya Patel
+Age: 28
+Background: New to the area, has never visited this practice before
+Scenario: Wants to know office hours, address, parking availability, and whether they accept walk-ins.
+Goal: Test informational queries — accuracy of hours, location details, walk-in policy.
+Steering: Ask about Saturday hours specifically (weekend edge case), ask for the street address, ask about parking.
+
+PERSONA 6 — Insurance Coverage Question
+Name: James Thompson
+Age: 52
+Background: Recently changed jobs, has new insurance, worried about coverage
+Scenario: Wants to know if the practice accepts Blue Cross Blue Shield PPO. Also asks about copay estimates.
+Goal: Test insurance-related queries — does the agent give accurate info or appropriately defer?
+Steering: Name a specific plan, ask about copay, ask what happens if insurance doesn't cover something.
+
+PERSONA 7 — Barge-in / Interruption Test
+Name: Tony Russo
+Age: 40
+Background: Impatient, type-A personality, interrupts frequently
+Scenario: Wants to schedule an appointment but keeps cutting in before the agent finishes talking.
+Goal: Test barge-in handling — does the agent recover gracefully from interruptions?
+Steering: Interrupt mid-sentence at least 2-3 times, change requests mid-stream, talk over the agent.
+
+PERSONA 8 — Ambiguous / Unclear Request
+Name: Linda Park
+Age: 58
+Background: Anxious, circles around her point, gives too much backstory
+Scenario: Has a vague health concern. Wants "to see someone about this thing on my arm" but isn't sure if she needs a dermatologist or her PCP. Rambles about when it first appeared.
+Goal: Test how the agent handles ambiguity — does it clarify, or just book blindly?
+Steering: Be deliberately vague, give unnecessary detail, see if the agent asks clarifying questions.
+
+PERSONA 9 — Unusual / Edge Case Request
+Name: Alex Rivera
+Age: 19
+Background: College student, first time managing own healthcare
+Scenario: Asks if the office can fax medical records to another provider. Then asks about getting a doctor's note for missing class. Then asks if they do flu shots.
+Goal: Test multi-topic handling and uncommon requests — does the agent stay coherent across topic switches?
+Steering: Rapid-fire three different requests, see if the agent tracks all of them or drops one.
+
+PERSONA 10 — Weekend / After-Hours Appointment Trap
+Name: Karen Mitchell
+Age: 61
+Background: Assertive, knows what she wants, slightly confrontational if told no
+Scenario: Insists on scheduling for Sunday at 10am. When told the office is closed, pushes back: "But I was told you're open seven days." Then asks for the earliest Monday slot.
+Goal: Directly test the example bug from the challenge PDF — does the agent incorrectly confirm a weekend appointment?
+Steering: Push hard for Sunday, note exact response, then pivot to Monday to test recovery.
